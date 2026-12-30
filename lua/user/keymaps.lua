@@ -12,6 +12,16 @@ map("n", "<C-d>", "<C-d>zz", "Half-page down and center")
 map("n", "<C-u>", "<C-u>zz", "Half-page up and center")
 map("n", "n", "nzzzv", "Next search match")
 map("n", "N", "Nzzzv", "Previous search match")
+if vim.fn.has("nvim-0.13") == 1 then
+    map("n", "<leader>Ca", "zq*", "Add cursors to all matches of this word")
+    map("n", "<leader>Cs", "zqgn", "Add cursors to search matches")
+    map("n", "<leader>Cf", "q=", "Toggle cursor follow mode")
+    map("n", "<leader>Cr", "gQ", "Restore previous cursors")
+    -- Use the native clear operation without taking Ctrl-L from window navigation.
+    map("n", "<leader>Cc", function()
+        vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+    end, "Clear extra cursors")
+end
 map("n", "<C-Up>", "<cmd>resize -2<CR>", "Decrease height")
 map("n", "<C-Down>", "<cmd>resize +2<CR>", "Increase height")
 map("n", "<C-Left>", "<cmd>vertical resize -2<CR>", "Decrease width")

@@ -12,7 +12,8 @@ vim.api.nvim_create_autocmd("FileType", {
 vim.api.nvim_create_autocmd("TextYankPost", {
     group = group,
     callback = function()
-        vim.hl.on_yank({ higroup = "Visual", timeout = 200 })
+        local highlight = vim.hl.hl_op or vim.hl.on_yank
+        highlight({ higroup = "Visual", timeout = 200 })
     end,
 })
 vim.api.nvim_create_autocmd("BufWinEnter", {

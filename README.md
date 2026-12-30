@@ -10,6 +10,7 @@ This is a configuration to read and adapt, not a general-purpose Neovim distribu
 - [Requirements](#requirements)
 - [Installation](#installation)
 - [Everyday Use](#everyday-use)
+- [Multicursor](#multicursor)
 - [UI Panels](#ui-panels)
 - [Sessions](#sessions)
 - [Language Support](#language-support)
@@ -197,6 +198,24 @@ The following is a quick reference, not a replacement for [KEYMAPS.md](KEYMAPS.m
 **Git actions can change your worktree.** `<leader>gr` resets a hunk and `<leader>gR` resets buffer changes. Telescope Git pickers include checkout and other modifying actions; consult the catalog before treating them as read-only previews.
 
 Completion uses `<C-j>`/`<C-k>` for selection, `<C-Space>` to request completion, and `<C-e>` to abort. Enter confirms an explicitly selected item. Tab/Shift-Tab navigate completion and snippets. Autopairs fast wrap uses `<M-e>` (Alt-e).
+
+## Multicursor
+
+Neovim **0.13+** includes multiple cursors; no plugin is needed. In Normal mode press Space, uppercase `C`, then a lowercase letter. **`<Space>Cc` clears extra cursors in this buffer without undoing edits.** Escape leaves Insert mode but keeps the cursors. `<C-l>` still focuses the right window and `<Space>h` only clears search highlighting.
+
+Try these in a scratch buffer (`:enew`) with `cat` on three separate lines:
+
+1. Put the cursor on `cat` and press `<Space>Ca` (native `zq*`). Check which words have cursors. This matches text, not language symbols; use `<Space>lr` for LSP rename.
+2. Press `gv` to select the match at each cursor, then `c` to change each selection. Type `fox` and press Escape. All three lines should now say `fox`.
+3. Press `<Space>Cc` to finish. Use `<Space>Cr` to restore the previous cursors, or `u` to undo the combined edit.
+
+Other ways to choose targets:
+
+- **Search:** `/fox<Enter>` then `<Space>Cs` targets the search matches. To limit the search to selected lines, select them with `V` and `j`, then type `zqgn` instead of the Normal-mode shortcut.
+- **One per line:** On the first of three lines type `V2jQ` (select this line, move down two, add cursors). Type `Iself.<Esc>` to prefix each line with `self.`. Visual `Q` enables follow mode, so relative motions like `w` move each cursor independently.
+- **Pick by hand:** In Normal mode press `Q` to leave a cursor, move to another word and type `ciw` to change both words. Normal `Q` turns follow off so you can move independently. `<Space>Cf` toggles follow.
+
+Finish each exercise with `<Esc>` then `<Space>Cc`. Check edits with several cursors on the same line, especially if replacements change length. See [Multicursor keys](KEYMAPS.md#multicursor), `:help multicursor` and `:help mcursor-limitations`.
 
 ## UI Panels
 

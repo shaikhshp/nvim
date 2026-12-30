@@ -25,6 +25,34 @@ Source: `lua/user/keymaps.lua`.
 | x       | `J`, `<A-j>`                       | Move selection down and reindent                            |
 | x       | `K`, `<A-k>`                       | Move selection up and reindent                              |
 
+## Multicursor
+
+Neovim 0.13+ only. Normal-mode shortcuts in `lua/user/keymaps.lua`, grouped under **Multicursor** in WhichKey. Press Space, Shift+C, then the lowercase key. Lowercase `<Space>c` closes a buffer instead.
+
+| Keys | Native equivalent | Action |
+| ---- | ----------------- | ------ |
+| `<Space>Cc` | Clear `nvim.multicursor` namespace | Remove extra cursors in this buffer, keeping edits and search highlighting |
+| `<Space>Ca` | `zq*` | Place cursors at matches of the word under the cursor |
+| `<Space>Cs` | `zqgn` | Place cursors at matches of the last search, e.g. `/foo<Enter>` |
+| `<Space>Cf` | `q=` | Toggle follow: relative motions run at each cursor when on |
+| `<Space>Cr` | `gQ` | Restore previous cursors and primary position after clearing |
+
+Native keys below have **no Space prefix**. Escape ends typing, not the cursor session. This config uses `<C-l>` for window navigation, so finish with `<Space>Cc`. `<Space>h` only hides search highlighting.
+
+| Mode | Keys | Action |
+| ---- | ---- | ------ |
+| n | `Q`, `1Q`, `2Q` | Toggle, add or remove a cursor here; turns follow off |
+| x | `Q` | Add a cursor on each selected line at the cursor column; turns follow on |
+| n | `<C-LeftMouse>` | Toggle a cursor at the click if the terminal forwards it |
+| n, x | `zq{motion}` | Repeat a motion to place cursors; Visual mode limits the range, e.g. `vipzqgn` for search matches in this paragraph |
+| n | `gvc` | After `zq*` or `zqgn`, reselect each match (`gv`) and change it (`c`); type replacement and press Escape |
+| n | `1q=`, `2q=` | Force follow on or off |
+| n | `]C`, `[C` | Jump to next or previous cursor |
+| n | `g<C-a>` | Insert ascending numbers at active cursors |
+| n | `u` | Undo one combined edit, not one cursor at a time |
+
+See the [practice walkthrough](README.md#multicursor) or `:help multicursor`.
+
 ## Main Leader
 
 All keys below are **Normal mode** and prefixed with `<Space>`. Source: `user.keymaps`.

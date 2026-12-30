@@ -8,6 +8,7 @@ which_key.setup({
 })
 which_key.add({
     { "<leader>A", group = "Local AI" },
+    { "<leader>C", group = "Multicursor", cond = vim.fn.has("nvim-0.13") == 1 },
     { "<leader>p", group = "Plugins" },
     { "<leader>g", group = "Git" },
     { "<leader>o", group = "Outline" },
