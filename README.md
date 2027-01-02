@@ -4,6 +4,11 @@ A personal, modular Lua configuration for programming, technical writing, and no
 
 This is a configuration to read and adapt, not a general-purpose Neovim distribution. It uses **Lazy (lazy.nvim)**, targets **Neovim 0.12+**, and assumes a Linux-oriented development environment. Language tools, kernels, TeX utilities, and Ollama are separate dependencies; installing plugins alone does not install a complete development environment.
 
+**New to Neovim?** Start with *Neovim from the first keystroke*. Try your first edit with `nvim --clean` before installing anything, then practice motions, search and this configuration's shortcuts. Both editions cover the same 17 chapters:
+
+- [Interactive starter guide](https://shaikhshp.github.io/nvim/) on GitHub Pages: search for a command or shortcut, jump between chapters and switch between light and dark themes.
+- [Markdown starter guide](STARTER_GUIDE.md): read on GitHub or open `STARTER_GUIDE.md` in your local checkout to practice offline.
+
 ## Contents
 
 - [Features](#features)
@@ -700,6 +705,8 @@ ftplugin/java.lua          Java filetype entrypoint
 tests/                     Focused configuration and integration checks
 lazy-lock.json             Tracked installed plugin revision baseline
 KEYMAPS.md                 Detailed mapping catalog
+STARTER_GUIDE.md           Beginner walkthrough and practice exercises
+docs/index.html            Interactive starter guide published on GitHub Pages
 AGENTS.md                  Repository maintenance guidance for coding agents
 .stylua.toml               Lua formatting conventions
 ```
@@ -724,6 +731,8 @@ Common customization locations:
 | Discord/LeetCode         | `lua/user/workflow.lua` and plugin declarations |
 
 Update [KEYMAPS.md](KEYMAPS.md) when changing mappings. Lua uses four-space indentation and double quotes, with formatting controlled by `.stylua.toml`.
+
+Keep examples in `STARTER_GUIDE.md` and `docs/index.html` in sync. GitHub Pages serves `docs/` from `main`; editing Markdown alone does not update the HTML guide.
 
 ## Maintenance
 

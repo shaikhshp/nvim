@@ -1,5 +1,7 @@
 # Keymaps
 
+Learning what the keys do? The [interactive starter guide](https://shaikhshp.github.io/nvim/) lets you search for a shortcut. The [Markdown edition](STARTER_GUIDE.md#04-build-an-edit-from-a-verb-and-a-target) explains how to combine keys into edits such as `ciw`. Use this catalog to check which mode or plugin a shortcut needs.
+
 Both `<leader>` and `<localleader>` are **Space** (`lua/user/keymaps.lua`). Keys are case-sensitive. `n` = Normal, `i` = Insert, `x` = Visual, `s` = Select, `o` = Operator-pending, `t` = Terminal. `<C-...>` is Ctrl, `<A-...>`/`<M-...>` is Alt/Meta, `<CR>` is Enter. Terminal/desktop shortcuts can intercept some combinations.
 
 This catalog covers custom mappings from the current modules, plus explicitly labeled plugin defaults. Plugin mappings require the corresponding plugin and dependencies. Buffer-local and picker mappings override global ones. Which-key groups in `user.whichkey` are labels, not extra commands. Inspect the running buffer with `:verbose nmap <key>`, `:verbose imap <key>`, `:Telescope keymaps` (`<Space>sk`), or picker help.
